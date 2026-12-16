@@ -6,7 +6,7 @@ const token = config.require("service-account-token");
 
 const client = await createClient({
 	auth: token,
-	integrationName: "bjerk-bot",
+	integrationName: "flexisoft-bot",
 	integrationVersion: "1.0.0",
 });
 
