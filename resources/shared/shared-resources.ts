@@ -3,6 +3,7 @@
  */
 
 import "./github/bot-secret.js";
+import "./github/flexisoft-bot.js";
 import "./google/artifact-registry.js";
 import "./google/dns.js";
 import "./google/legacy-dns.js";

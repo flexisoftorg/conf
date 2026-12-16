@@ -23,6 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Get flexisoft-bot token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.FLEXISOFT_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.FLEXISOFT_BOT_PRIVATE_KEY }}
+          owner: flexisoftorg
+
       - uses: simenandre/setup-inputs@v1
         id: inputs
 
@@ -44,12 +52,12 @@ jobs:
           base: ${{ fromJson(steps.config.outputs.key).value }}
           head: ${{ steps.inputs.outputs.tag }}
           repository: flexisoftorg/${{ steps.inputs.outputs.service }}
-          token: ${{ secrets.BOT_GITHUB_TOKEN }}
+          token: ${{ steps.bot.outputs.token }}
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${{ secrets.BOT_GITHUB_TOKEN }}
+          token: ${{ steps.bot.outputs.token }}
           commit-message: bump ${{ steps.inputs.outputs.service }} to ${{
             steps.inputs.outputs.tag }} on ${{ matrix.env }}
           branch: bump-tag-${{ steps.inputs.outputs.service }}-${{ matrix.env }}
