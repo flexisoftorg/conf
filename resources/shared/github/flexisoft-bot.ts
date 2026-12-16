@@ -17,7 +17,7 @@ new github.ActionsOrganizationSecret(
 	{
 		secretName: "FLEXISOFT_BOT_CLIENT_ID",
 		visibility: "all",
-		plaintextValue: config.require("client-id"),
+		value: config.require("client-id"),
 	},
 	{ provider },
 );
@@ -27,7 +27,7 @@ new github.ActionsOrganizationSecret(
 	{
 		secretName: "FLEXISOFT_BOT_PRIVATE_KEY",
 		visibility: "all",
-		plaintextValue: config.requireSecret("private-key"),
+		value: config.requireSecret("private-key"),
 	},
 	{ provider },
 );
