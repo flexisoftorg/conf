@@ -1,8 +1,11 @@
 import * as pulumi from "@pulumi/pulumi";
-import { getToken } from "../shared/op-secret.js";
 
 const config = new pulumi.Config("github");
-const opConfig = new pulumi.Config("op");
-const githubTokenPath = opConfig.require("flexisoftorg-github-token-path");
-export const token = getToken(String(githubTokenPath));
+const botConfig = new pulumi.Config("flexisoft-bot");
+
 export const owner = config.require("owner");
+export const appAuth = {
+	id: botConfig.require("app-id"),
+	installationId: botConfig.require("installation-id"),
+	pemFile: botConfig.requireSecret("private-key"),
+};

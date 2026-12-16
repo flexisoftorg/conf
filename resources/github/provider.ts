@@ -1,7 +1,7 @@
 import * as github from "@pulumi/github";
-import { owner, token } from "./config.js";
+import { appAuth, owner } from "./config.js";
 
 export const provider = new github.Provider("github", {
-	token,
+	appAuth,
 	owner,
 });
