@@ -9,6 +9,10 @@ on:
   push:
     branches:
       - main
+  # Tenants published in Sanity Studio only reach the cluster on the next
+  # apply, and Studio has no deploy button, so apply hourly on weekdays.
+  schedule:
+    - cron: "0 6-16 * * 1-5"
 
 jobs:
   apply-changes:
