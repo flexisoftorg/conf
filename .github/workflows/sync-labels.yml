@@ -21,7 +21,7 @@ jobs:
           private-key: ${{ secrets.FLEXISOFT_BOT_PRIVATE_KEY }}
           owner: flexisoftorg
 
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         id: search
         with:
           result-encoding: string
